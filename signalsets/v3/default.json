@@ -207,6 +207,10 @@
     {"id": "AIONV_CELL_111", "path": "Battery", "fmt": {"bix": 1760, "len": 16, "max": 60535, "min": -5000, "add": -5000, "unit": "millivolts" }, "name": "Cell voltage slot 111", "description": "Battery cell voltage slot; 112 populated slots in a 300-byte response. Physical cell order unverified. Tested on two Aion V vehicles from different countries."},
     {"id": "AIONV_CELL_112", "path": "Battery", "fmt": {"bix": 1776, "len": 16, "max": 60535, "min": -5000, "add": -5000, "unit": "millivolts" }, "name": "Cell voltage slot 112", "description": "Battery cell voltage slot; 112 populated slots in a 300-byte response. Physical cell order unverified. Tested on two Aion V vehicles from different countries."}
   ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "117D"}, "freq": 5,
+  "signals": [
+    {"id": "AIONV_RAW_7E2_117D", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E2 22 117D", "description": "Captured to learn this reply's layout. Candidate: high voltage battery inlet temperature."}
+  ]},
 { "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "fcm1": true, "cmd": {"22": "1180"}, "freq": 30, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
     {"id": "AIONV_CONTROLLER_TEMP_001", "path": "Battery", "fmt": {            "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Battery controller temperature slot 1",  "description": "Battery controller temperature slot; 16 slots in a 32-byte response. Physical position unverified. Tested on two Aion V vehicles from different countries."},
@@ -246,9 +250,21 @@
   "signals": [
     {"id": "AIONV_ENERGY_OUT", "path": "Battery", "fmt": { "len": 24, "max": 1677721.5, "div": 10, "unit": "kilowattHours" }, "name": "Lifetime battery energy discharged", "description": "Cumulative energy discharged from the battery (kWh). Tested on two Aion V vehicles from different countries."}
   ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "1400"}, "freq": 30,
+  "signals": [
+    {"id": "AIONV_RAW_7E2_1400", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E2 22 1400", "description": "Captured to learn this reply's layout. Candidate: odometer."}
+  ]},
 { "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "cmd": {"22": "1401"}, "freq": 5, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
     {"id": "AIONV_PACK_V", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Battery pack voltage", "suggestedMetric": "tractionBatteryVoltage", "description": "BMS-reported high-voltage battery voltage."}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "1402"}, "freq": 5,
+  "signals": [
+    {"id": "AIONV_RAW_7E2_1402", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E2 22 1402", "description": "Captured to learn this reply's layout. Candidate: high voltage battery remaining energy."}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "1404"}, "freq": 1,
+  "signals": [
+    {"id": "AIONV_RAW_7E2_1404", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E2 22 1404", "description": "Captured to learn this reply's layout. Candidate: high voltage battery current."}
   ]},
 { "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "cmd": {"22": "141E"}, "freq": 10, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
@@ -309,6 +325,10 @@
 { "hdr": "7E3", "rax": "7EB", "proto": "15765-4-11bit", "cmd": {"22": "147A"}, "freq": 0.25, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
     {"id": "AIONV_WHEEL_SPEED_4", "path": "Movement", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "kilometersPerHour" }, "name": "Wheel speed channel 4", "description": "Wheel speed channel; physical wheel position unverified."}
+  ]},
+{ "hdr": "7E3", "rax": "7EB", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "2313"}, "freq": 5,
+  "signals": [
+    {"id": "AIONV_RAW_7E3_2313", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E3 22 2313", "description": "Captured to learn this reply's layout. Candidate: high voltage battery voltage."}
   ]},
 { "hdr": "7E4", "rax": "7EC", "proto": "15765-4-11bit", "cmd": {"22": "1000"}, "freq": 5, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
